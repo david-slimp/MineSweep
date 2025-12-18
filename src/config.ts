@@ -13,7 +13,7 @@ export const cfg: GameConfig = {
     GAME_SPEED: 1, // 1=normal 2=faster
     width: 800,
     height: 600,
-    seed: 1234,
+    seed: 808,
 
     GRID_COLS: 8,
     GRID_ROWS: 7,

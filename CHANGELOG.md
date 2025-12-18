@@ -13,6 +13,9 @@ Each release header uses `## [Major.Minor.Patch] - YYYY-MM-DD` (SemVer version +
 - UI polish: Victory/Loss banner jumps up from bottom with ~3 bounces (Victory green, Loss red)
 - UI polish: board scales to fit viewport height (no vertical scrolling)
 - UI polish: clue numbers, flags, and bombs scaled up
+- UI polish: added flags-placed HUD next to board; seed input font increased
+- UI polish: flags-placed HUD now shows a 2-digit count
+- Gameplay: default seed is now `808` (used when input is invalid)
 
 ## [0.0.2] - 2025-12-18
 

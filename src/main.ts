@@ -9,6 +9,7 @@ type UiRefs = {
     grid: HTMLDivElement;
     progressBar: HTMLDivElement;
     progressText: HTMLDivElement;
+    flagCount: HTMLDivElement;
     endModal: HTMLDivElement;
     endTitle: HTMLHeadingElement;
     replayButton: HTMLButtonElement;
@@ -37,14 +38,21 @@ function renderShell(root: HTMLElement): UiRefs {
             </aside>
 
             <main class="stage">
-                <section class="boardFrame" aria-label="MineSweep board">
-                    <div id="grid" class="grid" aria-label="Tile grid"></div>
-                    <div class="progressWrap" aria-label="Progress">
-                        <div id="progressBar" class="progressBar">
-                            <div id="progressText" class="progressText">0/${cfg.SAFE_TILE_COUNT}</div>
-                        </div>
+                <div class="playArea">
+                    <div class="hud" aria-label="Flags placed">
+                        <div class="hudFlag" aria-hidden="true">🚩</div>
+                        <div id="flagCount" class="hudCount">00</div>
                     </div>
-                </section>
+
+                    <section class="boardFrame" aria-label="MineSweep board">
+                        <div id="grid" class="grid" aria-label="Tile grid"></div>
+                        <div class="progressWrap" aria-label="Progress">
+                            <div id="progressBar" class="progressBar">
+                                <div id="progressText" class="progressText">0/${cfg.SAFE_TILE_COUNT}</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </main>
         </div>
     `;
@@ -55,6 +63,7 @@ function renderShell(root: HTMLElement): UiRefs {
         grid: mustGet<HTMLDivElement>('#grid'),
         progressBar: mustGet<HTMLDivElement>('#progressBar'),
         progressText: mustGet<HTMLDivElement>('#progressText'),
+        flagCount: mustGet<HTMLDivElement>('#flagCount'),
         endModal: mustGet<HTMLDivElement>('#endModal'),
         endTitle: mustGet<HTMLHeadingElement>('#endTitle'),
         replayButton: mustGet<HTMLButtonElement>('#replayButton'),
@@ -89,7 +98,7 @@ function buildPlaceholderGrid(grid: HTMLDivElement): void {
 
 function parseSeed(value: string): number {
     const seed = Number.parseInt(value.trim(), 10);
-    return Number.isFinite(seed) ? seed : 0;
+    return Number.isFinite(seed) ? seed : cfg.seed;
 }
 
 function setProgress(
@@ -113,6 +122,10 @@ function setEndModal(refs: UiRefs, mode: 'hidden' | 'victory' | 'loss'): void {
     refs.endModal.classList.add(mode);
     // Re-trigger the bounce animation reliably.
     requestAnimationFrame(() => refs.endModal.classList.add('show'));
+}
+
+function setFlagCount(refs: UiRefs, flaggedCount: number): void {
+    refs.flagCount.textContent = String(flaggedCount).padStart(2, '0');
 }
 
 function cellIndexFromButton(btn: HTMLButtonElement): number | null {
@@ -175,6 +188,10 @@ function renderBoard(refs: UiRefs, state: GameState): void {
         applyTileVisual(btn, state, idx);
     });
 
+    setFlagCount(
+        refs,
+        state.cells.reduce((sum, cell) => sum + (cell.flagged ? 1 : 0), 0),
+    );
     setProgress(refs, state.revealedSafeCount, cfg.SAFE_TILE_COUNT);
     if (state.phase === 'victory') setEndModal(refs, 'victory');
     else if (state.phase === 'loss') setEndModal(refs, 'loss');
