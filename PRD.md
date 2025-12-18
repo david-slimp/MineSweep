@@ -1,9 +1,9 @@
 # MineSweep — Product Requirements Document (PRD)
 
-Version: `v0.0.2` (current)  
+Version: `v0.0.1` (start)  
 Target MVP: `v0.1.0`  
 
-MineSweep is a colorful, cartoonish, web-based Mine Sweeper–style puzzle game with seeded, replayable boards and a left-side control menu.
+MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded, replayable boards and a left-side control menu.
 
 ## Links
 
@@ -12,7 +12,7 @@ MineSweep is a colorful, cartoonish, web-based Mine Sweeper–style puzzle game 
 
 ## Visual Direction
 
-- Fun, colorful, cartoonish UI with chunky tiles, high-contrast numbers, and a satisfying green progress bar.
+- Fun, colorful, UI with chunky tiles, bright high-contrast numbers, and a satisfying green progress bar.
 - Tile readability is the top priority (flags and bomb reveals must be unmistakable).
 
 ## Goals
@@ -68,7 +68,7 @@ MineSweep is a colorful, cartoonish, web-based Mine Sweeper–style puzzle game 
 - The board is generated using a **seeded random number generator** so players can replay a specific seed.
 - The UI displays the current seed and allows entering a new seed.
 - Seed rules (MVP):
-  - Treat the seed input as an integer. If invalid/empty, fall back to a safe default (e.g., `0`).
+  - Treat the seed input as an integer. If invalid/empty, fall back to a safe default (e.g., `1234`).
   - The same seed must always produce the same bomb layout.
 - Constraints:
   - Always place exactly **11 bombs**.
@@ -80,7 +80,7 @@ MineSweep is a colorful, cartoonish, web-based Mine Sweeper–style puzzle game 
 
 - Left-side vertical menu bar (fixed left column):
   - Game title at top-left: **MineSweep**
-  - Version number under title: **v0.0.2**
+  - Version number under title: **v0.0.1**
   - Seed input (text field) showing current seed
   - “Play” button next to seed field to restart with the entered seed
 - Main area: centered board panel with an 8×7 grid.
@@ -132,10 +132,6 @@ MineSweep is a colorful, cartoonish, web-based Mine Sweeper–style puzzle game 
 - Optional: semantic-release for automated versioning/changelogs (later; manual for now is fine).
 
 ## Milestones
-
-### v0.0.2 (Current)
-
-- Seeded, replayable minesweeper foundation and updated docs.
 
 ### v0.0.1
 

@@ -1,18 +1,24 @@
 # Changelog
 
 All notable changes to MineSweep will be documented in this file.
-Dates use the `YYYY-MM-DD` format.
+Each release header uses `## [Major.Minor.Patch] - YYYY-MM-DD` (SemVer version + release date).
 
-## [Unreleased]
+## [0.0.3] - 2025-12-18
+
+### Changed
+- UI polish: brighter clue numbers for better contrast
+- UI polish: board scales up to reduce empty vertical space
+- UI polish: sidebar + modal typography increased; seed input sized for ~6 digits
+- UI polish: progress bar text re-centered after font size changes
+- UI polish: Victory/Loss banner jumps up from bottom with ~3 bounces (Victory green, Loss red)
+- UI polish: board scales to fit viewport height (no vertical scrolling)
+- UI polish: clue numbers, flags, and bombs scaled up
 
 ## [0.0.2] - 2025-12-18
 
 ### Added
-- Vite + TypeScript project scaffold (`package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`)
-- Initial UI shell (sidebar with seed + play, 8×7 board, progress bar, end-of-game modal)
 - Playable minesweeper logic (seeded board generation, protected center zone, reveal + flood-fill, flags, win/loss)
 - Production deploy script wiring: `npm run deploy:prod` → `scripts/deploy.sh`
-- MIT license file for GitHub detection: `LICENSE.txt`
 
 ### Changed
 - RNG switched to a stable 32-bit seeded generator for deterministic boards
@@ -23,13 +29,11 @@ Dates use the `YYYY-MM-DD` format.
 - Production builds now use relative asset paths (works when hosted at `/games/MineSweep/`)
 - Static files placed in `assets/` now copy to `dist/` (next to `index.html`) during build
 
-### Removed
-- Extra license files (`LICENSE-AGPL3.txt`, `LICENSE-GPL3.txt`)
-- Typo-named notes file (`dev_notoes.txt`)
-
 ## [0.0.1] - 2025-06-02
 
 ### Added
+- Vite + TypeScript project scaffold (`package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`)
+- Initial UI shell (sidebar with seed + play, 8×7 board, progress bar, end-of-game modal)
 - Initial repository scaffold and placeholders (`README.md`, `PRD.md`, `MVP.md`)
-- Baseline licenses (`LICENSE-MIT.txt`, `LICENSE-AGPL3.txt`, `LICENSE-GPL3.txt`)
 - Default `.gitignore`
+- MIT license file for GitHub detection: `LICENSE.txt`

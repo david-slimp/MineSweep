@@ -104,13 +104,15 @@ function setProgress(
 }
 
 function setEndModal(refs: UiRefs, mode: 'hidden' | 'victory' | 'loss'): void {
+    refs.endModal.classList.remove('show', 'victory', 'loss');
     if (mode === 'hidden') {
-        refs.endModal.classList.remove('show');
         return;
     }
 
     refs.endTitle.textContent = mode === 'victory' ? 'Victory' : 'Loss';
-    refs.endModal.classList.add('show');
+    refs.endModal.classList.add(mode);
+    // Re-trigger the bounce animation reliably.
+    requestAnimationFrame(() => refs.endModal.classList.add('show'));
 }
 
 function cellIndexFromButton(btn: HTMLButtonElement): number | null {
