@@ -7,13 +7,13 @@ import {GameConfig, SeededRandomGenerator} from './types/config';
 export const cfg: GameConfig = {
     // Debug and version
     VERBOSE: 1, // 0=off 1=normal 2=debug
-    VERSION: '0.0.2',
+    VERSION: '0.0.3',
 
     // Game constants
     GAME_SPEED: 1, // 1=normal 2=faster
     width: 800,
     height: 600,
-    seed: 1234,
+    seed: 808,
 
     GRID_COLS: 8,
     GRID_ROWS: 7,
