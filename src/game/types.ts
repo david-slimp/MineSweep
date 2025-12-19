@@ -15,4 +15,3 @@ export type GameState = {
     cells: Cell[];
     revealedSafeCount: number;
 };
-

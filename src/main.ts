@@ -1,7 +1,7 @@
 import './style.css';
-import {cfg} from './config';
-import {createNewGame, revealAt, toggleFlagAt} from './game/board';
-import type {GameState} from './game/types';
+import { cfg } from './config';
+import { createNewGame, revealAt, toggleFlagAt } from './game/board';
+import type { GameState } from './game/types';
 
 type UiRefs = {
     seedInput: HTMLInputElement;
@@ -137,7 +137,11 @@ function cellIndexFromButton(btn: HTMLButtonElement): number | null {
     return (row - 1) * cfg.GRID_COLS + (col - 1);
 }
 
-function applyTileVisual(btn: HTMLButtonElement, state: GameState, index: number): void {
+function applyTileVisual(
+    btn: HTMLButtonElement,
+    state: GameState,
+    index: number,
+): void {
     const cell = state.cells[index];
     btn.classList.toggle('revealed', cell.revealed);
     btn.classList.toggle('flagged', cell.flagged);
@@ -181,7 +185,8 @@ function applyTileVisual(btn: HTMLButtonElement, state: GameState, index: number
 }
 
 function renderBoard(refs: UiRefs, state: GameState): void {
-    const buttons = refs.grid.querySelectorAll<HTMLButtonElement>('button.tile');
+    const buttons =
+        refs.grid.querySelectorAll<HTMLButtonElement>('button.tile');
     buttons.forEach((btn) => {
         const idx = cellIndexFromButton(btn);
         if (idx === null) return;

@@ -1,5 +1,5 @@
-import {cfg, seededRandomGenerator} from '../config';
-import type {Cell, GameState} from './types';
+import { cfg, seededRandomGenerator } from '../config';
+import type { Cell, GameState } from './types';
 
 function indexFromRowCol(row: number, col: number): number {
     return (row - 1) * cfg.GRID_COLS + (col - 1);
@@ -93,7 +93,7 @@ export function revealAt(state: GameState, index: number): GameState {
         for (const c of state.cells) {
             if (c.hasBomb) c.revealed = true;
         }
-        return {...state, phase: 'loss'};
+        return { ...state, phase: 'loss' };
     }
 
     const queue: number[] = [index];
@@ -120,8 +120,9 @@ export function revealAt(state: GameState, index: number): GameState {
     }
 
     const revealedSafeCount = state.revealedSafeCount + newlyRevealed;
-    const phase = revealedSafeCount >= cfg.SAFE_TILE_COUNT ? 'victory' : state.phase;
-    return {...state, revealedSafeCount, phase};
+    const phase =
+        revealedSafeCount >= cfg.SAFE_TILE_COUNT ? 'victory' : state.phase;
+    return { ...state, revealedSafeCount, phase };
 }
 
 export function toggleFlagAt(state: GameState, index: number): GameState {
@@ -130,6 +131,5 @@ export function toggleFlagAt(state: GameState, index: number): GameState {
     if (!cell) return state;
     if (cell.revealed) return state;
     cell.flagged = !cell.flagged;
-    return {...state};
+    return { ...state };
 }
-

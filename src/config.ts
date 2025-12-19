@@ -1,4 +1,4 @@
-import {GameConfig, SeededRandomGenerator} from './types/config';
+import type { GameConfig, SeededRandomGenerator } from './types/config';
 
 /**
  * Main game configuration object with default values.
@@ -7,7 +7,7 @@ import {GameConfig, SeededRandomGenerator} from './types/config';
 export const cfg: GameConfig = {
     // Debug and version
     VERBOSE: 1, // 0=off 1=normal 2=debug
-    VERSION: '0.0.3',
+    VERSION: '0.1.0',
 
     // Game constants
     GAME_SPEED: 1, // 1=normal 2=faster

@@ -21,4 +21,3 @@ MineSweep is a colorful Minesweeper-style web game with deterministic, seed-base
 ## Docs
 
 - Product requirements: `PRD.md`
-- Workflow notes: `Code_Steps.md`

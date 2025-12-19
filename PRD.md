@@ -1,7 +1,7 @@
 # MineSweep — Product Requirements Document (PRD)
 
 Version: `v0.0.1` (start)  
-Target MVP: `v0.1.0`  
+Target MVP: `v0.1.0`
 
 MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded, replayable boards and a left-side control menu.
 
@@ -22,7 +22,6 @@ MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded,
 - Fast interactions (left-click reveal, right/middle-click flag) with satisfying feedback (SFX/VFX).
 - Clear win/loss feedback with easy replay/next-seed flow.
 
-
 ## Target Platforms
 
 - Desktop browsers (Chrome/Edge/Firefox/Safari) with mouse input.
@@ -36,8 +35,8 @@ MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded,
 - Bombs: **11**.
 - Safe tiles: **45**.
 - A “no-bomb zone” in the middle **must always be safe**:
-  - Rows **3–5** and columns **4–5** (inclusive), using **1-based indexing**.
-  - That is a **2x3 area (6 tiles)** that can never contain bombs.
+    - Columns **4–5** and rows **3–5** (inclusive), using **1-based indexing**.
+    - That is a **2×3 area (2 columns × 3 rows = 6 tiles)** that can never contain bombs.
 
 ### Tile Contents
 
@@ -68,32 +67,32 @@ MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded,
 - The board is generated using a **seeded random number generator** so players can replay a specific seed.
 - The UI displays the current seed and allows entering a new seed.
 - Seed rules (MVP):
-  - Treat the seed input as an integer. If invalid/empty, fall back to a safe default (e.g., `1234`).
-  - The same seed must always produce the same bomb layout.
+    - Treat the seed input as an integer. If invalid/empty, fall back to a safe default (e.g., `808`).
+    - The same seed must always produce the same bomb layout.
 - Constraints:
-  - Always place exactly **11 bombs**.
-  - Never place bombs in the defined middle no-bomb zone.
+    - Always place exactly **11 bombs**.
+    - Never place bombs in the defined middle no-bomb zone.
 
 ## UI/UX Requirements
 
 ### Layout
 
 - Left-side vertical menu bar (fixed left column):
-  - Game title at top-left: **MineSweep**
-  - Version number under title: **v0.0.1**
-  - Seed input (text field) showing current seed
-  - “Play” button next to seed field to restart with the entered seed
+    - Game title at top-left: **MineSweep**
+    - Version number under title: **v0.0.1**
+    - Seed input (text field) showing current seed
+    - “Play” button next to seed field to restart with the entered seed
 - Main area: centered board panel with an 8×7 grid.
 - Bottom of board panel: green progress bar.
 
 ### End-of-Game Modal
 
-- A modal “jumps out” from the **bottom of the left-side menu** when the game ends.
+- An end-of-game banner appears under the seed controls and animates by “jumping” up from the bottom of the screen when the game ends.
 - Shows:
-  - Title: **Victory** or **Loss**
-  - Buttons:
-    - **Replay**: restart using the same seed
-    - **Next**: increment seed by `+1`, restart using the new seed
+    - Title: **Victory** or **Loss**
+    - Buttons:
+        - **Replay**: restart using the same seed
+        - **Next**: increment seed by `+1`, restart using the new seed
 
 ### Art Direction (MVP-ready placeholders)
 
@@ -106,7 +105,7 @@ MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded,
 ### Audio (planned)
 
 - Use `howler.js` for SFX:
-  - Reveal click, flag toggle, victory stinger, loss stinger.
+    - Reveal click, flag toggle, victory stinger, loss stinger.
 - For `v0.1.0`, allow muting via a simple toggle (optional).
 
 ## Technical Requirements
@@ -119,9 +118,9 @@ MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded,
 ### Architecture (MVP)
 
 - Pure deterministic game state:
-  - `seed` → `board` (bomb positions) → derived neighbor counts.
-  - Input events mutate state: reveal/flag.
-  - Render updates from state (no hidden side effects).
+    - `seed` → `board` (bomb positions) → derived neighbor counts.
+    - Input events mutate state: reveal/flag.
+    - Render updates from state (no hidden side effects).
 - Game phases: `playing` → `victory | loss`.
 
 ### Tooling (recommended)
@@ -140,12 +139,12 @@ MineSweep is a colorful, web-based mine-sweeper–style puzzle game with seeded,
 ### v0.1.0 (MVP)
 
 - Fully playable minesweeper:
-  - 8×7 grid, 11 bombs, middle no-bomb zone honored.
-  - Left/right/middle click behaviors.
-  - Flood-reveal for zeros.
-  - Progress bar `found/45`.
-  - Seed input + Play button.
-  - Victory/Loss modal with Replay/Next.
+    - 8×7 grid, 11 bombs, middle no-bomb zone honored.
+    - Left/right/middle click behaviors.
+    - Flood-reveal for zeros.
+    - Progress bar `found/45`.
+    - Seed input + Play button.
+    - Victory/Loss modal with Replay/Next.
 - Basic placeholder art + SFX hooks (even if assets are temporary).
 
 ## MVP Acceptance Criteria (v0.1.0)
