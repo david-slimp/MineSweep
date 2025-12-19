@@ -3,6 +3,14 @@
     "version": "0.1.0",
     "private": true,
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/david-slimp/MineSweep.git"
+    },
+    "homepage": "https://rock808.com/games/MineSweep/",
+    "bugs": {
+        "url": "https://github.com/david-slimp/MineSweep/issues"
+    },
     "scripts": {
         "prepare": "husky",
         "dev": "vite",
