@@ -1,4 +1,4 @@
-export type SeededRandomGenerator = (() => number) & {readonly seed: number};
+export type SeededRandomGenerator = (() => number) & { readonly seed: number };
 
 export type GameConfig = {
     VERBOSE: 0 | 1 | 2;
@@ -22,4 +22,3 @@ export type GameConfig = {
         colEnd: number; // 1-based inclusive
     };
 };
-

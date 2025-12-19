@@ -70,6 +70,7 @@ web_modules/
 .yarn/install-state.gz
 .pnp.*
 .tsbuildinfo
+.test-dist/
 
 # ======================
 # Configuration / Environment
@@ -110,4 +111,3 @@ windsurf-workspace.json
 .dynamodb/
 .tern-port
 .vscode-test/
-
